@@ -1,0 +1,16 @@
+﻿
+> frontend@0.0.0 lint
+> eslint .
+
+
+C:\Users\sriya\Favorites\EduManage Pro\EduManage-Pro\frontend\src\pages\Attendance.jsx
+  1:10  error  'useState' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+C:\Users\sriya\Favorites\EduManage Pro\EduManage-Pro\frontend\src\pages\Dashboard.jsx
+  8:20  error  Parsing error: Expecting Unicode escape sequence \uXXXX
+
+C:\Users\sriya\Favorites\EduManage Pro\EduManage-Pro\frontend\src\pages\Payments.jsx
+  1:10  error  'useState' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+Γ£û 3 problems (3 errors, 0 warnings)
+

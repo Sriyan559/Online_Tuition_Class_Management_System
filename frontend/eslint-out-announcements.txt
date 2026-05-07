@@ -1,0 +1,6 @@
+﻿
+D:\MY_PROJECT\EduManage Pro\EduManage-Pro\frontend\src\pages\Announcements.jsx
+  20:8  warning  React Hook useEffect has a missing dependency: 'fetchAnnouncements'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+Γ£û 1 problem (0 errors, 1 warning)
+

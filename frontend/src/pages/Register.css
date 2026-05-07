@@ -1,0 +1,476 @@
+/* ===== Register Page - Premium Professional Design ===== */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+/* Full viewport - escape #root constraints */
+.register-page {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, #0f172a 0%, #1e293b 40%, #4c1d95 100%);
+  padding: 2rem 1rem;
+  overflow: auto;
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  z-index: 1000;
+}
+
+/* Animated gradient orbs - vibrant */
+.register-page::before,
+.register-page::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.5;
+  animation: register-orb-float 20s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.register-page::before {
+  width: 450px;
+  height: 450px;
+  background: #8b5cf6;
+  top: -15%;
+  left: -8%;
+  animation-delay: 0s;
+}
+
+.register-page::after {
+  width: 350px;
+  height: 350px;
+  background: #a855f7;
+  bottom: -15%;
+  right: -8%;
+  animation-delay: -10s;
+}
+
+@keyframes register-orb-float {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.35; }
+  33% { transform: translate(-25px, 25px) scale(1.08); opacity: 0.45; }
+  66% { transform: translate(20px, -20px) scale(0.92); opacity: 0.3; }
+}
+
+/* Grid pattern */
+.register-grid {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+
+.register-wrapper {
+  display: flex;
+  width: 100%;
+  max-width: 950px;
+  min-height: 520px;
+  background: #ffffff;
+  border-radius: 24px;
+  box-shadow: 
+    0 32px 64px -12px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(255, 255, 255, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+  overflow: hidden;
+  position: relative;
+  z-index: 2;
+  animation: register-card-enter 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes register-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Form section */
+.register-form-section {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.75rem;
+}
+
+.register-card {
+  width: 100%;
+  max-width: 340px;
+}
+
+.register-brand {
+  margin-bottom: 1.25rem;
+  animation: register-fade-up 0.6s ease-out 0.2s both;
+}
+
+.register-url {
+  font-size: 0.7rem;
+  color: #64748b;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.register-logo-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.register-logo-wrap svg {
+  color: #8b5cf6;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.register-logo-wrap:hover svg {
+  transform: scale(1.05) rotate(-5deg);
+}
+
+.register-brand-name {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: -0.03em;
+}
+
+.register-tagline {
+  font-size: 0.8rem;
+  color: #64748b;
+  margin-left: 2rem;
+  font-weight: 500;
+}
+
+.register-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 1.25rem;
+  animation: register-fade-up 0.6s ease-out 0.25s both;
+}
+
+@keyframes register-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Alert */
+.register-alert {
+  padding: 0.7rem 1rem;
+  border-radius: 12px;
+  margin-bottom: 0.85rem;
+  font-size: 0.8rem;
+  background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+  color: #991b1b;
+  border: 1px solid #fecaca;
+  animation: register-alert-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes register-alert-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Form */
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.register-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+  animation: register-fade-up 0.6s ease-out both;
+}
+
+.register-field {
+  position: relative;
+  animation: register-fade-up 0.6s ease-out both;
+}
+
+.register-field:nth-of-type(1) { animation-delay: 0.28s; }
+.register-field:nth-of-type(2) { animation-delay: 0.32s; }
+.register-field:nth-of-type(3) { animation-delay: 0.36s; }
+.register-field:nth-of-type(4) { animation-delay: 0.4s; }
+.register-field:nth-of-type(5) { animation-delay: 0.44s; }
+.register-field:nth-of-type(6) { animation-delay: 0.48s; }
+
+.register-input {
+  width: 100%;
+  padding: 0.75rem 1rem 0.75rem 2.5rem;
+  background: #f8fafc;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  color: #0f172a;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.register-select {
+  width: 100%;
+  padding: 0.75rem 2.25rem 0.75rem 2.5rem;
+  background-color: #f8fafc;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2364748b' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  color: #0f172a;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+
+.register-input::placeholder {
+  color: #94a3b8;
+}
+
+.register-input:hover,
+.register-select:hover {
+  border-color: #cbd5e1;
+  background-color: #f1f5f9;
+  transform: translateY(-1px);
+}
+
+.register-select:hover {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2364748b' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+}
+
+.register-input:focus,
+.register-select:focus {
+  outline: none;
+  border-color: #8b5cf6;
+  background-color: white;
+  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.2);
+  transform: translateY(-1px);
+}
+
+.register-select:focus {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2364748b' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+}
+
+.register-select option {
+  background: white;
+  color: #0f172a;
+}
+
+.register-field-icon {
+  position: absolute;
+  left: 0.9rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+.register-field:focus-within .register-field-icon {
+  color: #8b5cf6;
+  transform: translateY(-50%) scale(1.1);
+}
+
+/* Submit button */
+.register-submit {
+  width: 100%;
+  padding: 0.85rem 1.25rem;
+  background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+  color: white;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  box-shadow: 0 4px 20px rgba(139, 92, 246, 0.4);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: register-fade-up 0.6s ease-out 0.52s both;
+}
+
+.register-submit:hover {
+  background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 28px rgba(139, 92, 246, 0.5);
+}
+
+.register-submit:active {
+  transform: translateY(-1px);
+}
+
+/* Footer */
+.register-footer {
+  margin-top: 1.25rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #64748b;
+  animation: register-fade-up 0.6s ease-out 0.56s both;
+}
+
+.register-footer a {
+  color: #8b5cf6;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.register-footer a:hover {
+  color: #7c3aed;
+  text-decoration: underline;
+}
+
+/* Illustration section */
+.register-illustration {
+  flex: 1;
+  min-width: 0;
+  background: linear-gradient(160deg, #4c1d95 0%, #6d28d9 50%, #7c3aed 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.register-illustration::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 20% 80%, rgba(255,255,255,0.1) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.register-img-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  animation: register-img-enter 1s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+}
+
+@keyframes register-img-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateX(0);
+  }
+}
+
+.register-illustration img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 
+    0 25px 50px -12px rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+/* Back to home */
+.register-back {
+  position: absolute;
+  top: 1.5rem;
+  left: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: white;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0.6rem 1.1rem;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+.register-back:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateX(-2px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .register-wrapper {
+    flex-direction: column;
+    min-height: auto;
+  }
+
+  .register-illustration {
+    min-height: 260px;
+    padding: 2rem;
+  }
+
+  .register-img-wrap {
+    max-width: 320px;
+    margin: 0 auto;
+  }
+
+  .register-form-section {
+    padding: 2rem 1.5rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .register-row {
+    grid-template-columns: 1fr;
+  }
+
+  .register-page {
+    padding: 1rem;
+  }
+
+  .register-card {
+    padding: 0;
+  }
+
+  .register-form-section {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .register-brand-name {
+    font-size: 1.35rem;
+  }
+
+  .register-title {
+    font-size: 1.15rem;
+  }
+}
